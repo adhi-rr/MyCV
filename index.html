@@ -216,7 +216,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Persistent Executive Header & 6-Page Navigation -->
-    <header class="sticky top-0 z-30 print:static bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <header class="md:sticky md:top-0 z-30 print:static bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="w-full px-gutter-md py-gutter-md md:py-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -1195,7 +1195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
       var sections = Array.prototype.slice.call(document.querySelectorAll('section.resume-page'));
-      var headerEl = document.querySelector('header.sticky');
+      var headerEl = document.querySelector('header');
       var footerEl = document.getElementById('sticky-footer');
       var prevBtn = document.getElementById('btn-prev-page');
       var homeBtn = document.getElementById('btn-home-page');
@@ -1251,7 +1251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         setActiveLink(index);
         var target = sections[index];
-        var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
+        var headerHeight = (headerEl && window.innerWidth >= 768) ? headerEl.getBoundingClientRect().height : 0;
         var targetTop = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 8;
         window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
         if (history.replaceState && target.id) {
@@ -1270,7 +1270,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
 
-        var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
+        var headerHeight = (headerEl && window.innerWidth >= 768) ? headerEl.getBoundingClientRect().height : 0;
         var threshold = headerHeight + 40;
         var currentIndex = 0;
 
