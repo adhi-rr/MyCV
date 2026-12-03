@@ -163,8 +163,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       html, body {
         background: #ffffff !important;
         height: auto !important;
+        max-height: none !important;
         overflow: visible !important;
         display: block !important;
+        position: static !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -172,14 +174,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       main,
       section.resume-page {
         display: block !important;
+        position: static !important;
         height: auto !important;
+        max-height: none !important;
         min-height: 0 !important;
         overflow: visible !important;
       }
-      header.sticky,
-      footer.sticky {
+      header.sticky {
         position: static !important;
       }
+      footer.sticky,
       nav[aria-label="Resume pages"],
       #btn-prev-page,
       #btn-home-page,
@@ -200,6 +204,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       article {
         break-inside: avoid;
         page-break-inside: avoid;
+      }
+      #panel-experience article {
+        break-inside: auto;
+        page-break-inside: auto;
       }
     }
   </style>
@@ -324,17 +332,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Executive Narrative Card -->
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm px-gutter-xl py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
-          <div class="flex flex-col gap-gutter-sm">
-            <p class="font-body text-body-lg text-black text-pretty" data-design-text-token="body-lg">
-              An accomplished product management professional with over 22 years of professional experience, including 17+ years in Banking and Financial Services and 13+ years in Product Management and Product Ownership. Extensive experience in defining product vision, shaping strategic roadmaps and delivering customer-centric digital solutions across global markets.
-            </p>
-            <p class="font-body text-body-lg text-black text-pretty" data-design-text-token="body-lg">
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-lg text-black list-disc pl-5" data-design-text-token="body-lg">
+            <li class="text-pretty">
+              An accomplished product management professional with over 22 years of professional experience, including 17+ years in Banking and Financial Services and 13+ years in Product Management and Product Ownership.
+            </li>
+            <li class="text-pretty">
+              Extensive experience in defining product vision, shaping strategic roadmaps and delivering customer-centric digital solutions across global markets.
+            </li>
+            <li class="text-pretty">
               My professional journey spans leading global organizations, including Oracle Financial Services, Maybank, Standard Chartered Bank and RR Donnelley, bringing together the perspectives of banking institutions, enterprise software providers and global business operations.
-            </p>
-            <p class="font-body text-body-lg text-black text-pretty" data-design-text-token="body-lg">
-              I specialize in translating complex business challenges, evolving customer expectations and regulatory requirements into scalable, innovative and commercially valuable product solutions. My expertise encompasses the entire product lifecycle, from product discovery, strategy and roadmap definition to Agile delivery, market rollout, adoption and continuous performance optimization.
-            </p>
-          </div>
+            </li>
+            <li class="text-pretty">
+              I specialize in translating complex business challenges, evolving customer expectations and regulatory requirements into scalable, innovative and commercially valuable product solutions.
+            </li>
+            <li class="text-pretty">
+              My expertise encompasses the entire product lifecycle, from product discovery, strategy and roadmap definition to Agile delivery, market rollout, adoption and continuous performance optimization.
+            </li>
+          </ul>
         </article>
 
         <!-- Leadership, Philosophy, and Career Focus -->
@@ -730,7 +744,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-headline text-headline-lg-mobile text-black text-balance" data-design-text-token="headline-lg-mobile">
             Professional Experience
           </h2>
-          <p class="font-body text-body-lg text-black max-w-prose text-pretty" data-design-text-token="body-lg">
+          <p class="font-body text-body-lg text-black" data-design-text-token="body-lg">
             Progressive career across enterprise financial crime compliance, global retail &amp; wealth banking, and CRM platform delivery.
           </p>
         </div>
@@ -817,10 +831,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <li class="text-pretty" data-design-text-token="body-lg">
                 <strong>Senior Business Analyst (Jan 2013 – Sep 2016):</strong>
                 <ul class="mt-gutter-xs flex flex-col gap-gutter-xs list-[circle] pl-5 text-black font-body text-body-lg">
-                  <li class="text-pretty" data-design-text-token="body-lg">Owned roadmap and backlog for METRICS 2.0 CRM.</li>
+                  <li class="text-pretty" data-design-text-token="body-lg">Owned roadmap and backlog for METRICS 2.0 CRM Product.</li>
                   <li class="text-pretty" data-design-text-token="body-lg">Led a team of Business Analysts for METRICS 2.0 and various other METRICS 1.0 and tTrack applications.</li>
                   <li class="text-pretty" data-design-text-token="body-lg">Designed tTrack pull-based auto-assignment (70% → 98% SLA).</li>
-                  <li class="text-pretty" data-design-text-token="body-lg">Delivered seat-sharing system ($2.5M saved).</li>
+                  <li class="text-pretty" data-design-text-token="body-lg">Delivered Seat Management System ($2.5M saved).</li>
                   <li class="text-pretty" data-design-text-token="body-lg">Delivered PM tool enhancements (30 FTEs freed).</li>
                 </ul>
               </li>
@@ -1150,7 +1164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Sticky Footer with Previous / Home / Next Controls -->
-    <footer class="sticky bottom-0 z-20 print:hidden border-t border-light-outline-variant bg-light-surface-container-low/95 backdrop-blur-sm">
+    <footer id="sticky-footer" class="hidden sticky bottom-0 z-20 print:hidden border-t border-light-outline-variant bg-light-surface-container-low/95 backdrop-blur-sm">
       <div class="w-full px-gutter-md py-gutter-sm flex items-center justify-center sm:justify-end gap-gutter-sm">
 
         <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -1159,7 +1173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Previous</span>
           </button>
 
-          <button id="btn-home-page" type="button" data-component-id="button-pagination-home" data-component-type="button" data-component-variant="secondary" aria-label="Go to Professional Summary" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-emerald-700 text-white font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+          <button id="btn-home-page" type="button" data-component-id="button-pagination-home" data-component-type="button" data-component-variant="secondary" aria-label="Go to Professional Summary" class="hidden inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-emerald-700 text-white font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg">Home</span>
           </button>
@@ -1178,6 +1192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
       var sections = Array.prototype.slice.call(document.querySelectorAll('section.resume-page'));
       var headerEl = document.querySelector('header.sticky');
+      var footerEl = document.getElementById('sticky-footer');
       var prevBtn = document.getElementById('btn-prev-page');
       var homeBtn = document.getElementById('btn-home-page');
       var nextBtn = document.getElementById('btn-next-page');
@@ -1203,10 +1218,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
 
+        var isFirst = index === 0;
+        if (footerEl) {
+          footerEl.classList.toggle('hidden', isFirst);
+        }
         if (prevBtn) {
-          var isFirst = index === 0;
           prevBtn.disabled = isFirst;
           prevBtn.classList.toggle('hidden', isFirst);
+        }
+        if (homeBtn) {
+          homeBtn.disabled = isFirst;
+          homeBtn.classList.toggle('hidden', isFirst);
         }
         if (nextBtn) {
           var isLast = index === navLinks.length - 1;
